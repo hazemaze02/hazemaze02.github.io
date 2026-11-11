@@ -618,6 +618,11 @@ body {
     margin-bottom: 0.75rem;
 }
 
+.status-note.status-accepted {
+    background: #e3f5ec;
+    color: #0f7a4d;
+}
+
 /* ---------- Thesis callout (About page) ---------- */
 
 .thesis-callout {
