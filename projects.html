@@ -129,7 +129,8 @@
 
                 <p class="field-label">Current status</p>
                 <p>
-                    Actively in development. 
+                    Actively in development. Aiming for a CHI 2027
+                    Late-Breaking Work submission in January 2027.
                 </p>
             </div>
 
@@ -154,15 +155,20 @@
                 <p class="field-label">My contribution</p>
                 <p>
                     Wrote the core algorithm that breaks a 3D model into
-                    smaller, well-formed voronoi patches. 
-                    Also built a visual tool the team uses to watch
-                    the algorithm work step by step, and wrote the tests that
-                    keep it reliable.
+                    smaller, well-formed Voronoi patches, then built the
+                    multi-resolution hierarchy on top: a binary tree over the
+                    patches that merges them bottom-up and simplifies each
+                    coarser level's triangles with quadric error metrics (QEM).
+                    Also built a visual tool the team uses to watch the
+                    algorithm work step by step, and wrote the tests that keep
+                    it reliable.
                 </p>
 
                 <p class="field-label">Current status</p>
                 <p>
-                    Actively in development.
+                    Voronoi patch segmentation, the patch hierarchy, and QEM
+                    triangle simplification are all working. Code is on
+                    <a href="https://github.com/xianacarrera/foveated-geometry" class="inline-link" target="_blank" rel="noopener">GitHub</a>.
                 </p>
             </div>
 
