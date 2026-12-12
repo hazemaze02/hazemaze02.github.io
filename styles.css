@@ -693,8 +693,6 @@ body {
 
 .axolotl-frame-determined {
     opacity: 1;
-    transform: scale(0.65);
-    transform-origin: 50% 2%;
 }
 
 .axolotl-stage.is-dark .axolotl-frame-determined {

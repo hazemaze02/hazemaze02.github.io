@@ -55,9 +55,10 @@
             <p>
                 <strong>"Planning CT as an Initialization Prior for Gaussian
                 Splatting Reconstruction of Ultra-Sparse-View CBCT: A
-                Cross-Implementation Evaluation"</strong>: an abstract and
-                supplemental manuscript accepted to SPIE Medical Imaging 2027,
-                Image Processing track. See the
+                Cross-Implementation Evaluation"</strong>, with Dr. Yading Yuan:
+                an abstract and supplemental manuscript accepted as a poster to
+                SPIE Medical Imaging 2027 in Vancouver, BC (Feb 2027), Image
+                Processing track. See the
                 <a href="https://spie.org/medical-imaging/presentation/Planning-CT-as-an-initialization-prior-for-Gaussian-splatting-reconstruction/14517-127" class="inline-link" target="_blank" rel="noopener">conference listing</a>,
                 or more detail on the underlying work on the
                 <a href="projects.html" class="inline-link">Featured
@@ -76,12 +77,11 @@
             <div class="experience-item">
                 <div class="experience-role">Teaching Assistant</div>
                 <div class="experience-org">COMS 4701: Artificial Intelligence, Columbia University</div>
-                <div class="experience-dates">Fall 2026 – present · New York, NY</div>
+                <div class="experience-dates">Sep 2026 – present · New York, NY</div>
                 <ul>
-                    <li>Hold weekly office hours to help students work through assignments and course concepts</li>
-                    <li>Grade student assignments and exams</li>
-                    <li>Answer student questions online</li>
-                    <li>Proctor exams</li>
+                    <li>Lead weekly recitations and office hours to help students work through assignments and course concepts</li>
+                    <li>Grade student assignments and exams, and answer questions on Ed</li>
+                    <li>Guide students to reason through problems and to use AI tools in ways that deepen learning, not replace it</li>
                 </ul>
             </div>
 
@@ -92,9 +92,9 @@
                 <div class="experience-org">Columbia University Irving Medical Center · Supervisor: Prof. Yading Yuan</div>
                 <div class="experience-dates">Jan 2026 – present · New York, NY</div>
                 <ul>
-                    <li>Investigating how to construct multi-basis material images directly from conventional, single-energy CT scans using Gaussian Splatting, rather than relying on specialized dual-energy hardware</li>
-                    <li>Conducted an in-depth literature review comparing two recent approaches to modeling the mixed-energy physics of X-rays in CT reconstruction, producing a reference write-up of their shared mathematical foundation and tradeoffs for the lab</li>
-                    <li>Submitted an abstract and supplemental manuscript on planning-CT-initialized Gaussian Splatting reconstruction of ultra-sparse-view CBCT to SPIE Medical Imaging 2027 (Image Processing track); accepted</li>
+                    <li>Developed a planning-CT initialization method for 3D Gaussian Splatting reconstruction of ultra-sparse-view CBCT (first-author SPIE paper); corrected the evaluation protocol to exclude background air and replicated results on R²-Gaussian</li>
+                    <li>Benchmarked R²-Gaussian, FaCT-GS, and Exact-GS on LUNA16 under the DeepSparse protocol, running experiments across multi-GPU workstations and a remote HPC cluster</li>
+                    <li>Investigating multi-basis (material-specific) reconstruction from single-spectrum CT by combining polychromatic forward modeling with Gaussian Splatting, rather than relying on specialized dual-energy hardware</li>
                 </ul>
             </div>
 
@@ -103,9 +103,9 @@
                 <div class="experience-org">Computer Graphics and User Interfaces Lab, Columbia University · Supervisor: Prof. Steve Feiner</div>
                 <div class="experience-dates">Sep 2026 – present · New York, NY</div>
                 <ul>
-                    <li>Contributing to a research project that uses AR/VR headsets and 3D Gaussian Splatting to support remote technical assistance, letting a technician inspect a realistic 3D reconstruction of faulty hardware instead of a flat video feed</li>
-                    <li>Building the headset-side Unity client, with a teammate, as part of a larger effort to stream progressively refined 3D Gaussian splats to the headset, so a user sees a fast initial reconstruction followed by higher-quality updates without visual disruption</li>
-                    <li>Modifying the current Gaussian Splatting pipeline (based on the AnySplat model by Jiang et al., 2025), experimenting with different approaches to object masking, finer-detail rendering, and reconstructing novel objects not seen in training data</li>
+                    <li>Developing a mixed-reality capture system for Meta Quest headsets (Unity/C#) that reconstructs real-world objects as 3D Gaussian splats from headset photos and shares them live across multiple headsets</li>
+                    <li>Contributing to a two-stage pipeline balancing speed and fidelity: a fast model trained in roughly 2.5 seconds for near-instant results, followed by a full-resolution pass with about 6&times; more Gaussians and view-dependent color</li>
+                    <li>Replacing box segmentation with SAM to isolate target objects; working toward a CHI 2027 Late-Breaking Work submission</li>
                 </ul>
             </div>
 
@@ -114,9 +114,9 @@
                 <div class="experience-org">Geometry and the City Lab, Columbia University · Supervisor: Prof. Silvia Sellán</div>
                 <div class="experience-dates">Sep 2026 – present · New York, NY</div>
                 <ul>
-                    <li>Contributing to a project on foveated geometry, rendering 3D meshes at full detail only where a viewer is looking to reduce rendering load on compute-constrained wearables and AR/VR headsets</li>
-                    <li>Wrote the core algorithm that splits a 3D mesh into well-formed Voronoi patches that can each be simplified independently, enforcing the geometric rules that keep every patch valid</li>
-                    <li>Built an interactive visualization tool for the team to debug and step through the patch-growing algorithm, and wrote the test suite that keeps the module reliable</li>
+                    <li>Developing a foveated level-of-detail pipeline for real-time VR rendering of large 3D meshes, building on gaze-dependent LOD selection to concentrate geometric detail where the viewer is looking</li>
+                    <li>Implemented Voronoi patch segmentation via geodesic growth on the mesh's dual graph, enforcing the topological constraints that keep every patch valid</li>
+                    <li>Built a multi-resolution hierarchy as a perfect binary tree over the patches, padding to a power-of-two leaf count and simplifying merged regions with quadric error metrics (QEM) to produce coarser levels of detail</li>
                 </ul>
             </div>
 
@@ -149,9 +149,9 @@
                 <div class="experience-org">Build It Yourself</div>
                 <div class="experience-dates">Jan 2023 – present · Cambridge, MA / Hybrid</div>
                 <ul>
-                    <li>Led after-school workshops and discussions on-site in Cambridge and remotely in Mexico</li>
-                    <li>Taught students how to plan and develop their own machines and games through Scratch and PowerPoint</li>
-                    <li>Encouraged students to design characters and lab books and provided feedback when necessary</li>
+                    <li>Lead after-school engineering, art, and coding workshops on-site in Cambridge and online in China and Mexico</li>
+                    <li>Teach students to plan and develop their own machines and games through Scratch and PowerPoint, guiding them to design characters, keep lab books, and iterate on feedback</li>
+                    <li>Developing "Teach the Robot," a project where children learn by teaching an LLM student</li>
                 </ul>
                 <div class="slide-embed-label">Example lab book: Robot Greeter</div>
                 <div class="slide-carousel" data-slide-count="21" data-slide-pad="2" data-slide-path="files/slides/labbook-robot-greeter/slide">
@@ -186,6 +186,15 @@
                     <li>Facilitated an intensive group treatment program for clients with schizophrenia</li>
                     <li>Developed skill building interventions, organized treatment plan documentation and assessments, and coordinated treatment with providers, guardians, and families</li>
                     <li>Ensured safety of residents in the community, maintained a nurturing program environment, and assisted with daily living activities</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-role">Academic Tutor</div>
+                <div class="experience-org">Northeastern University, Student-Athlete Academic Support</div>
+                <div class="experience-dates">Sep 2021 – May 2022 · Boston, MA</div>
+                <ul>
+                    <li>Tutored about 10 student-athletes with individualized lesson plans, adapting explanations to gaps in understanding</li>
                 </ul>
             </div>
         </section>
