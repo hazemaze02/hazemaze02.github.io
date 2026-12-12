@@ -55,35 +55,50 @@
 
                 <p class="field-label">What &amp; why</p>
                 <p>
-                    CT and CBCT scans are the 3D X-ray images used to plan
-                    radiotherapy. When a scan has to be split into many partial
-                    captures (for example, to track a patient's breathing),
-                    each individual reconstruction comes out noisy and
-                    low-quality. I'm testing whether a patient's existing,
-                    high-quality planning scan can give these noisier
-                    reconstructions a head start, using a 3D rendering
-                    technique called Gaussian Splatting.
+                    Radiotherapy uses motion-tracked 4D CBCT scans to account
+                    for a patient's breathing, which means each breathing
+                    phase is reconstructed from as few as 6 X-ray views instead
+                    of a full scan. 3D Gaussian Splatting reconstructs these
+                    sparse-view scans quickly, but it's conventionally seeded
+                    from a quick, low-quality reconstruction of that same
+                    sparse data, so it inherits that reconstruction's streak
+                    artifacts from the start. Every patient already has a
+                    higher-quality scan on file, though: the planning CT taken
+                    before treatment, already aligned to the daily CBCT. I
+                    tested whether fitting the Gaussians to that planning CT
+                    first, before any sparse-view data comes in, gives these
+                    reconstructions a better starting point.
                 </p>
 
                 <p class="field-label">My contribution</p>
                 <p>
-                    Built the full experiment: gathering a public
-                    medical imaging dataset, simulating the kind of limited
-                    scans this method needs to work with, adding new steps in the 
-                    current gaussian splatting pipeline, and designing a fair
-                    way to measure accuracy that only looks at the patient's
-                    body (an earlier version of the evaluation was
-                    accidentally counting empty space around the patient,
-                    which made results look better than they really were).
-                    Confirmed the finding held up by testing it in two
-                    independent versions of the reconstruction software.
+                    Built the full experiment on 10 head-and-neck patients from
+                    the public SynthRAD2025 dataset: simulated 6-, 8-, 10-, and
+                    30-view acquisitions, implemented the planning-CT fitting
+                    step, and ran it through two independently engineered
+                    Gaussian Splatting implementations (R²-Gaussian and
+                    FaCT-GS) so the result wouldn't be an artifact of one
+                    codebase. Also ran an ablation isolating whether the
+                    benefit came from fitting the Gaussians or just from
+                    seeding their starting positions, and caught an evaluation
+                    bug where an earlier version of the metric counted
+                    background air around the patient as signal, which
+                    inflated the apparent benefit of seeding alone and, at the
+                    highest view count, reversed its direction entirely once
+                    fixed.
                 </p>
 
                 <p class="field-label">Outcome</p>
                 <p>
-                    Accepted to a medical imaging conference
-                    (SPIE Medical Imaging 2026). Now extending the idea further
-                    with my advisor.
+                    Planning-CT initialization improved reconstruction quality
+                    (PSNR) over the standard baseline in 79 of 80 patient-view
+                    combinations across both implementations, with the largest
+                    gains (+1.14 dB) where the baseline struggles most, at 6
+                    views. The ablation showed most of that benefit comes from
+                    fitting the Gaussians, not just seeding their positions.
+                    Accepted to
+                    <a href="https://spie.org/medical-imaging/presentation/Planning-CT-as-an-initialization-prior-for-Gaussian-splatting-reconstruction/14517-127" class="inline-link" target="_blank" rel="noopener">SPIE Medical Imaging 2027</a>.
+                    Now extending the idea further with my advisor.
                 </p>
             </div>
 
