@@ -686,6 +686,11 @@ body {
     opacity: 1;
 }
 
+.axolotl-frame-tired {
+    transform: scale(1.5);
+    transform-origin: 50% 6%;
+}
+
 .axolotl-stage.is-dark .axolotl-frame-determined {
     opacity: 0;
 }
@@ -697,8 +702,9 @@ body {
 .axolotl-switch {
     margin-top: 0.75rem;
     display: inline-flex;
+    flex-direction: column;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.4rem;
     background: none;
     border: none;
     cursor: pointer;
@@ -708,8 +714,8 @@ body {
 }
 
 .axolotl-switch-track {
-    width: 38px;
-    height: 20px;
+    width: 20px;
+    height: 38px;
     border-radius: 999px;
     background-color: #d1d5db;
     position: relative;
@@ -733,7 +739,7 @@ body {
 }
 
 .axolotl-switch[aria-pressed="true"] .axolotl-switch-knob {
-    transform: translateX(18px);
+    transform: translateY(18px);
 }
 
 .axolotl-caption {
