@@ -649,33 +649,94 @@ body {
     margin-bottom: 0;
 }
 
-.axolotl-duo {
-    display: flex;
-    justify-content: center;
-    gap: 2rem;
-    flex-wrap: wrap;
-    margin: 1.5rem 0 2rem;
-}
-
-.axolotl-panel {
-    margin: 0;
-    max-width: 170px;
+.axolotl-toggle {
+    max-width: 220px;
+    margin: 1.5rem auto 2rem;
     text-align: center;
 }
 
-.axolotl-panel img {
+.axolotl-stage {
+    position: relative;
+    height: 190px;
+    border-radius: 14px;
+    background-color: #fdf8f0;
+    transition: background-color 0.6s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.axolotl-stage.is-dark {
+    background-color: #2f2b3a;
+}
+
+.axolotl-frame {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    height: 170px;
+    height: 100%;
     object-fit: contain;
-    display: block;
+    padding: 0.75rem;
+    opacity: 0;
+    transition: opacity 0.5s ease;
 }
 
-.axolotl-panel-dark img {
-    background: radial-gradient(circle, #2f2b3a 0%, #2f2b3a 45%, rgba(47, 43, 58, 0) 75%);
-    padding: 0.5rem;
+.axolotl-frame-determined {
+    opacity: 1;
 }
 
-.axolotl-panel figcaption {
+.axolotl-stage.is-dark .axolotl-frame-determined {
+    opacity: 0;
+}
+
+.axolotl-stage.is-dark .axolotl-frame-tired {
+    opacity: 1;
+}
+
+.axolotl-switch {
+    margin-top: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: #6b7280;
+}
+
+.axolotl-switch-track {
+    width: 38px;
+    height: 20px;
+    border-radius: 999px;
+    background-color: #d1d5db;
+    position: relative;
+    transition: background-color 0.3s ease;
+    flex-shrink: 0;
+}
+
+.axolotl-switch[aria-pressed="true"] .axolotl-switch-track {
+    background-color: #4b4560;
+}
+
+.axolotl-switch-knob {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: #fff;
+    transition: transform 0.3s ease;
+}
+
+.axolotl-switch[aria-pressed="true"] .axolotl-switch-knob {
+    transform: translateX(18px);
+}
+
+.axolotl-caption {
     margin-top: 0.5rem;
     font-size: 0.85rem;
     font-style: italic;

@@ -68,15 +68,16 @@
                 got here and what I'm working on now.
             </p>
 
-            <div class="axolotl-duo">
-                <figure class="axolotl-panel">
-                    <img src="images/axolotl-determined.avif" alt="Determined cartoon axolotl wearing a red headband" loading="lazy" />
-                    <figcaption>Me, starting a new research question</figcaption>
-                </figure>
-                <figure class="axolotl-panel axolotl-panel-dark">
-                    <img src="images/axolotl-tired.avif" alt="Tired cartoon axolotl slumped behind a laptop, sipping an iced coffee through a straw" loading="lazy" />
-                    <figcaption>Me, three weeks into debugging it</figcaption>
-                </figure>
+            <div class="axolotl-toggle">
+                <div class="axolotl-stage">
+                    <img src="images/axolotl-determined.avif" alt="Determined cartoon axolotl wearing a red headband" class="axolotl-frame axolotl-frame-determined" loading="lazy" />
+                    <img src="images/axolotl-tired.avif" alt="Tired cartoon axolotl slumped behind a laptop, sipping an iced coffee through a straw" class="axolotl-frame axolotl-frame-tired" loading="lazy" />
+                </div>
+                <button type="button" class="axolotl-switch" aria-pressed="false">
+                    <span class="axolotl-switch-track"><span class="axolotl-switch-knob"></span></span>
+                    <span class="axolotl-switch-label">Flip the light switch</span>
+                </button>
+                <figcaption class="axolotl-caption">Me, starting a new research question</figcaption>
             </div>
 
             <h2>Background</h2>
