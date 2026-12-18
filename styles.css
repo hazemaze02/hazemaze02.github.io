@@ -1233,6 +1233,15 @@ body {
     font-size: 0.85rem;
 }
 
+.project-video {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    border-radius: 10px;
+    margin-top: 0.25rem;
+    background: #111317;
+}
+
 .figma-embed-wrap {
     margin-top: 1rem;
     max-width: 640px;
