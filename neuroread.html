@@ -36,17 +36,14 @@
         <section class="nr-section nr-reveal">
             <h2>The <span class="nr-h2-accent">Problem</span></h2>
             <p>
-                Current educational tools have no way of measuring whether a
-                student understood what they just read in real time. Comprehension
-                is only assessed after the fact through quizzes and tests. By
-                then, the moment of confusion has already passed.
-            </p>
-            <p>
-                The brain produces measurable signals at the exact moment of
-                confusion. The N400, a neural signature peaking around 400ms
-                after a word is seen, directly reflects how hard the brain is
-                working to integrate the meaning of each word. We built a system
-                to capture and use this signal.
+                Comprehension is usually assessed after the fact, through
+                quizzes, by which point the moment of confusion has already
+                passed. The N400 is an EEG signal that peaks around 400ms
+                after a word is seen and reflects how hard the brain is
+                working to process its meaning, which in theory gives a
+                real-time read on comprehension instead of a retrospective
+                one. We built a hackathon prototype to test whether that idea
+                holds up outside a research lab.
             </p>
         </section>
 
@@ -167,8 +164,12 @@
                 </div>
             </div>
             <div class="nr-stat-note">
-                Top-10 of 66.7% means the correct word appeared in the model's top
-                10 guesses two-thirds of the time, versus 1.1% by chance.
+                Top-10 of 66.7% means the correct word was in the model's top
+                10 guesses two-thirds of the time, against a 1.1% chance
+                baseline. Training data was limited to the 30 sentences
+                recorded during the hackathon, nowhere near ZuCo scale, so
+                these numbers show the approach works in principle, not that
+                it's benchmark-ready.
             </div>
 
             <div class="nr-stat-group-title">N400 Detection on Real EEG</div>
@@ -191,12 +192,12 @@
                 </div>
             </div>
             <div class="nr-stat-note">
-                A <strong>trend</strong> toward the expected N400 effect was observed
-                with a consumer 8-channel headset: incongruent words produced more
-                negative voltage in the 300–500ms window at posterior parietal
-                sites, consistent with neuroscience literature. At p = 0.097,
-                though, this does not reach statistical significance at
-                conventional thresholds (p &lt; 0.05).
+                The effect was in the expected direction: incongruent words
+                produced a more negative signal at posterior parietal sites
+                in the 300–500ms window. It did <strong>not</strong> reach
+                statistical significance (p = 0.097, Cohen's d = 0.22). With
+                8 channels and a small number of trials, that's a weak
+                signal, not confirmation of a real N400 response.
             </div>
         </section>
 
@@ -206,31 +207,24 @@
                 <div class="nr-contrib-card">
                     <div class="nr-contrib-num">01</div>
                     <h3>N400 feature integration</h3>
-                    <p>Neural comprehension markers extracted per epoch and fed as additional model inputs.</p>
+                    <p>Extracted N400 amplitude and theta-band power per word and added them as extra inputs to the decoding model, on top of the usual EEG features.</p>
                 </div>
                 <div class="nr-contrib-card">
                     <div class="nr-contrib-num">02</div>
                     <h3>LLM correction guided by N400</h3>
-                    <p>The brain's difficulty signal directs where the language model focuses sentence correction.</p>
+                    <p>Passed the model's top-K word candidates to an LLM along with the per-word N400 signal, so it has some sense of where comprehension broke down when picking the final sentence.</p>
                 </div>
                 <div class="nr-contrib-card">
                     <div class="nr-contrib-num">03</div>
-                    <h3>Consumer hardware validation</h3>
-                    <p>N400 trend detectable with 8-channel consumer EEG, supporting real-world educational deployment.</p>
+                    <h3>Ran on consumer-grade EEG</h3>
+                    <p>The whole pipeline runs on an 8-channel consumer headset instead of a 64-channel research rig. The N400 trended in the right direction on this hardware, but didn't reach significance, so this shows the pipeline runs on cheap hardware, not that the signal holds up on it.</p>
                 </div>
             </div>
-        </section>
-
-        <section class="nr-section nr-reveal">
-            <div class="nr-limitations">
-                <h2>Honest Limitations</h2>
-                <ul>
-                    <li>Trained on a small dataset; ZuCo-scale data would improve accuracy</li>
-                    <li>8 channels provides limited spatial resolution vs. 64-channel setups</li>
-                    <li>N400 effect size is small on single trials, and did not reach conventional statistical significance (p = 0.097)</li>
-                    <li>Current pipeline is offline, not real-time</li>
-                </ul>
-            </div>
+            <p>
+                One more thing worth flagging plainly: this pipeline runs
+                offline on recorded data, not in real time, so none of this
+                is close to a working classroom tool yet.
+            </p>
         </section>
 
         <section class="nr-section nr-wide nr-reveal">
@@ -303,19 +297,12 @@
         <section class="nr-vision nr-reveal">
             <div class="nr-vision-inner">
                 <p>
-                    As learners ourselves, we understand that learning can be a
-                    difficult and frustrating process, and that there is no single
-                    remedy. Every learner thinks and processes information
-                    differently. With this project, we hoped to contribute toward a
-                    system that meets learners where they are, making learning a
-                    more rewarding and accessible experience for everyone.
-                </p>
-                <p>
-                    If parts of this explanation were hard to follow, that is
-                    exactly the problem we are trying to solve. Imagine a future
-                    where a lightweight wearable device could detect which concepts
-                    did not land, and automatically generate a more tailored
-                    explanation just for you.
+                    This was a 36-hour hackathon project, not a finished
+                    product. EEG decoding like this needs more data, more
+                    channels, and a real-time setup before it's useful to an
+                    actual reader. But the core idea seems worth testing
+                    further: using a measurable brain signal to tell you not
+                    just what someone read, but whether it landed.
                 </p>
             </div>
         </section>

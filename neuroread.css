@@ -307,28 +307,6 @@ a {
     margin-bottom: 0;
 }
 
-/* ---------- Limitations ---------- */
-
-.nr-limitations {
-    background: var(--card-bg);
-    border: 1px solid var(--warn);
-    border-radius: 12px;
-    padding: 1.75rem;
-}
-
-.nr-limitations h2 {
-    color: var(--warn);
-}
-
-.nr-limitations ul {
-    margin-left: 1.25rem;
-    color: var(--text-dim);
-}
-
-.nr-limitations li {
-    margin-bottom: 0.5rem;
-}
-
 /* ---------- Tech badges ---------- */
 
 .nr-tech-group {
@@ -381,10 +359,10 @@ a {
 /* ---------- Vision statement ---------- */
 
 .nr-vision {
-    background: linear-gradient(135deg, var(--bg-alt), var(--card-bg-alt));
+    background: var(--bg-alt);
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
-    padding: 4rem 1.5rem;
+    padding: 2.5rem 1.5rem;
     text-align: center;
 }
 
@@ -394,14 +372,8 @@ a {
 }
 
 .nr-vision p {
-    font-size: 1.15rem;
-    color: var(--text);
-    margin-bottom: 1.25rem;
-}
-
-.nr-vision p:last-child {
-    color: var(--accent);
-    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text-dim);
 }
 
 .nr-footer {
