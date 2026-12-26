@@ -560,9 +560,9 @@ body {
     width: 220px;
     height: 220px;
     object-fit: cover;
-    border-radius: 12px;
     margin: 1.25rem auto 0.75rem;
     border: 3px solid #ee604b;
+    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
 }
 
 .about-photo-caption {
