@@ -1285,3 +1285,23 @@ body {
     border: none;
     display: block;
 }
+
+/* ---------- About page theme: light blue + pink (from the outfit photo) ---------- */
+
+.about-page .page-content h2 {
+    color: #4f93c7;
+}
+
+.about-page .thesis-callout {
+    background: #eaf5fb;
+    border-left: 3px solid #4f93c7;
+}
+
+.about-page .fun-callout {
+    background: #fdeef5;
+    border-left: 3px solid #e0749d;
+}
+
+.about-page .about-photo-wrap {
+    border-color: #e0749d;
+}
